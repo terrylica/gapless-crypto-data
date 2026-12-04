@@ -1,0 +1,4 @@
+# Orca runs scripts.setup in every new worktree of this repository, from the worktree's own directory, after the checkout. The bundled sample CSVs under src/gapless_crypto_data/sample_data/ are Git LFS files, so setup fetches their content and replaces any pointer files, which leaves a new worktree complete. It is idempotent and skips files that are already downloaded.
+scripts:
+  setup: |
+    git lfs pull
